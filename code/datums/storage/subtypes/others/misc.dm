@@ -207,7 +207,7 @@
 	return ..()
 
 /datum/storage/pillbottle/attempt_insert(obj/item/to_insert, mob/user, override, force, messages)
-	if(!child_safe || user.active_storage == src || (!HAS_TRAIT(user, TRAIT_DUMB) && !HAS_TRAIT(user, TRAIT_CLUMSY)))
+	if(!child_safe || user?.active_storage == src || (!HAS_TRAIT(user, TRAIT_DUMB) && !HAS_TRAIT(user, TRAIT_CLUMSY)))
 		return ..()
 
 	to_chat(user, span_notice("You try to insert [to_insert], but there's a cap in the way. Try opening it first."))

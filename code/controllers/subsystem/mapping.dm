@@ -168,9 +168,9 @@ SUBSYSTEM_DEF(mapping)
 		for(var/datum/map_config/persistent_map in SSworld_save.map_configs_cache[ZTRAIT_SPACE_RUINS])
 			if(IS_PERSISTENT_MAP_LOADED(persistent_map.map_file))
 				continue
-	if(current_map.wilderness_levels && !generating_navmap_bakes)
-		INIT_ANNOUNCE("Loading persistent z-level [persistent_map.map_name]...")
-		LoadGroup(FailedZs, persistent_map.map_name, persistent_map.map_path, persistent_map.map_file, default_traits = persistent_map.traits, height_autosetup = persistent_map.height_autosetup)
+			if(current_map.wilderness_levels && !generating_navmap_bakes)
+				INIT_ANNOUNCE("Loading persistent z-level [persistent_map.map_name]...")
+				LoadGroup(FailedZs, persistent_map.map_name, persistent_map.map_path, persistent_map.map_file, default_traits = persistent_map.traits, height_autosetup = persistent_map.height_autosetup)
 	else
 		// Create space ruin levels
 		while (space_levels_so_far < current_map.space_ruin_levels)
