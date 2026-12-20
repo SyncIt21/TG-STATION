@@ -17,7 +17,7 @@
 	unique_name = TRUE
 	mouse_drop_zone = TRUE
 	held_items = list(null, null, null) //we use held_items for the module holding, because that makes sense to do!
-	default_hand_amount = 3
+	hands_per_handset = 3
 	examine_thats = "This is"
 
 	///Represents the cyborg's model (engineering, medical, etc.)
@@ -40,7 +40,7 @@
 	// Parts
 	var/custom_name = ""
 	var/braintype = "Cyborg"
-	var/obj/item/mmi/mmi = null
+	var/obj/item/brain_processor/mmi = null
 	///Used for deconstruction to remember what the borg was constructed out of.
 	var/obj/item/robot_suit/robot_suit = null
 	///If this is a path, this gets created as an object in Initialize.
@@ -63,16 +63,19 @@
 
 	// Overlay for borg eye lights
 	var/mutable_appearance/eye_lights
+
+	/// The condition of the Borg's eyes
+	var/eye_lights_enabled = TRUE
+
 	///Holds a reference to the timer taking care of blinking lights on dead cyborgs
 	var/eye_flash_timer = null
 	// Overlay for borg hat
 	var/mutable_appearance/hat_overlay
 
-	var/sight_mode = 0
 	hud_possible = list(ANTAG_HUD, DIAG_STAT_HUD, DIAG_HUD, DIAG_BATT_HUD, DIAG_TRACK_HUD)
 
-	// Modules (tool slots)
-	var/obj/item/module_active = null
+	/// If we're currently using our modules. Setting to FALSE will treat cyborgs as if they have empty hands.
+	VAR_PRIVATE/modules_activated = FALSE
 
 	///For checking which modules are disabled or not.
 	var/disabled_modules
@@ -127,8 +130,12 @@
 	can_buckle = TRUE
 	buckle_lying = FALSE
 
-	/// the last health before updating - to check net change in health
-	var/previous_health
+	/// The last module
+	VAR_FINAL/tmp/last_working_module
+
+	/// How much damage the cyborg needs to take for each module to break
+	VAR_FINAL/tmp/health_per_module
+
 	/// Station alert datum for showing alerts UI
 	var/datum/station_alert/alert_control
 

@@ -245,3 +245,7 @@
 	A = copytext(A, 1, -5)
 	B = copytext(B, 1, -5)
 	return text2num(A) - text2num(B)
+
+/// Sorts based on stack amount from smallest to largest.
+/proc/cmp_stack_amount_asc(obj/item/stack/first_stack, obj/item/stack/second_stack)
+	return first_stack.get_amount() - second_stack.get_amount()

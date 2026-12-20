@@ -291,7 +291,7 @@
 	new /obj/item/emergency_bed(src)
 	new /obj/item/clothing/suit/jacket/straight_jacket(src)
 	new /obj/item/clothing/mask/muzzle(src)
-	new /obj/item/mmi/syndie(src)
+	new /obj/item/brain_processor/organic/syndie(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo
 	name = "ammunition duffel bag"
@@ -355,6 +355,19 @@
 /obj/item/storage/backpack/duffelbag/syndie/x4/PopulateContents()
 	for(var/i in 1 to 10)
 		new /obj/item/grenade/c4/x4(src)
+
+/obj/item/storage/backpack/duffelbag/syndie/landmines/PopulateContents()
+	for(var/i in 1 to 3)
+		new /obj/item/mine/explosive/light(src)
+	for(var/i in 1 to 2)
+		new /obj/item/mine/explosive/heavy(src)
+	for(var/i in 1 to 3)
+		new /obj/item/mine/explosive/flame(src)
+	for(var/i in 1 to 4)
+		new /obj/item/mine/explosive/flash(src)
+	for(var/i in 1 to 3)
+		new /obj/item/mine/shrapnel(src)
+	new /obj/item/mine/gas/n2o(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/firestarter
 	desc = "A large duffel bag containing a New Russian pyro backpack sprayer, Elite MODsuit, a Stechkin APS pistol, minibomb, ammo, and other equipment."

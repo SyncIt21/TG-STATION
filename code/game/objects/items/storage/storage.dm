@@ -14,12 +14,12 @@
 
 /obj/item/storage/Initialize(mapload)
 	. = ..()
-
 	create_storage(storage_type = storage_type)
 
 	if(!(obj_flags & CONTENTS_INITIALIZED))
 		obj_flags |= CONTENTS_INITIALIZED
 		PopulateContents()
+	ADD_TRAIT(src, TRAIT_BLOCKS_OVERLAY_LIGHT, INNATE_TRAIT)
 
 /obj/item/storage/create_storage(
 	max_slots,
